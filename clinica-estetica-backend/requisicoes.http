@@ -1,0 +1,52 @@
+### 1. Rota Raiz (Teste de Saúde da API)
+GET http://localhost:3000/
+
+### 2. Listar todos os serviços (GET 200)
+GET http://localhost:3000/servicos
+
+### 3. Buscar serviço por ID existente (GET 200)
+GET http://localhost:3000/servicos/1
+
+
+### 4. Buscar serviço por ID inexistente (Testa ErroNaoEncontrado - HTTP 404)
+GET http://localhost:3000/servicos/9999
+
+### 5. Testar rota que não existe (Testa rotaNaoEncontrada - HTTP 404)
+GET http://localhost:3000/rota-invalida
+
+### 6. Criar novo serviço COM SUCESSO (POST 201)
+POST http://localhost:3000/servicos
+Content-Type: application/json
+
+{
+  "nome": "Limpeza de Pele Profunda",
+  "descricao": "Tratamento completo com remoção de cravos e hidratação.",
+  "preco": 150,
+  "duracao_minutos": 60,
+  "categoria": "Facial"
+}
+
+### 7. Criar serviço COM DADOS INVÁLIDOS (Testa ErroDeValidacao - HTTP 400)
+POST http://localhost:3000/servicos
+Content-Type: application/json
+
+{
+  "nome": "",
+  "preco": -50,
+  "duracao_minutos": 30,
+  "categoria": "Facial"
+}
+
+### 8. Atualizar um serviço existente (PUT 200)
+PUT http://localhost:3000/servicos/1
+Content-Type: application/json
+
+{
+  "nome": "Massagem Relaxante Especial",
+  "preco": 180,
+  "duracao_minutos": 50,
+  "categoria": "Corporal"
+}
+
+### 9. Remover um serviço pelo ID (DELETE 200/204)
+DELETE http://localhost:3000/servicos/4
