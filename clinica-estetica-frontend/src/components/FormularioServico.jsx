@@ -34,37 +34,57 @@ export default function FormularioServico({ aoSalvar, servicoEmEdicao, aoCancela
   };
 
   const handleSubmit = (e) => {
-    e.preventDefault();
-    const erros = {};
-    const possuiLetras = /[a-zA-ZÀ-ÿ]/;
+  e.preventDefault();
+  const erros = {};
 
-    if (!nome.trim() || nome.trim().length < 3 || !possuiLetras.test(nome)) {
-      erros.nome = 'O nome deve ter no mínimo 3 caracteres e conter letras.';
-    }
-    if (!descricao.trim() || descricao.trim().length < 5 || !possuiLetras.test(descricao)) {
-      erros.descricao = 'A descrição deve ter no mínimo 5 caracteres.';
-    }
-    if (!preco || Number(preco) < 10) {
-      erros.preco = 'O preço mínimo deve ser R$ 10,00.';
-    }
-    if (!duracaoMinutos || Number(duracaoMinutos) < 15) {
-      erros.duracao = 'A duração mínima deve ser de 15 minutos.';
-    }
-    if (!categoria.trim() || categoria.trim().length < 3 || !possuiLetras.test(categoria)) {
-      erros.categoria = 'A categoria deve ter no mínimo 3 letras.';
-    }
+  const possuiLetras = /[a-zA-ZÀ-ÿ]/;
+  const contemNumero = /\d/; // Regex para detectar qualquer número (0 a 9)
 
-    setErrosCampos(erros);
+  // 1. Nome (valida tamanho, presença de letras E ausência de números)
+  if (!nome.trim() || nome.trim().length < 3 || !possuiLetras.test(nome) || contemNumero.test(nome)) {
+    erros.nome = 'O campo "nome" é obrigatório, deve ter no mínimo 3 letras enão pode ter números.';
+  }
 
-    if (erros.nome) return nomeRef.current?.focus();
-    if (erros.descricao) return descricaoRef.current?.focus();
-    if (erros.preco) return precoRef.current?.focus();
-    if (erros.duracao) return duracaoRef.current?.focus();
-    if (erros.categoria) return categoriaRef.current?.focus();
+  // 2. Descrição (valida tamanho, texto E ausência de números)
+  if (!descricao.trim() || descricao.trim().length < 5 || !possuiLetras.test(descricao) || contemNumero.test(descricao)) {
+    erros.descricao = 'O campo "descricao" é obrigatório, deve ter no mínimo 5 letras e não pode ter números.';
+  }
 
-    aoSalvar({ nome, descricao, preco: Number(preco), duracao_minutos: Number(duracaoMinutos), categoria });
-    limparCampos();
-  };
+  // 3. Preço
+  if (!preco || Number(preco) < 10) {
+    erros.preco = 'O preço deve ser um valor numérico de no mínimo R$ 10,00.';
+  }
+
+  // 4. Duração
+  if (!duracaoMinutos || Number(duracaoMinutos) < 15) {
+    erros.duracao = 'A duração mínima deve ser de 15 minutos.';
+  }
+
+  // 5. Categoria (valida tamanho E ausência de números)
+  if (!categoria.trim() || categoria.trim().length < 3 || !possuiLetras.test(categoria) || contemNumero.test(categoria)) {
+    erros.categoria = 'A categoria deve ter no mínimo 3 letras e não pode ter números.';
+  }
+
+  setErrosCampos(erros);
+
+  // Foco no primeiro campo que contiver erro
+  if (erros.nome) return nomeRef.current?.focus();
+  if (erros.descricao) return descricaoRef.current?.focus();
+  if (erros.preco) return precoRef.current?.focus();
+  if (erros.duracao) return duracaoRef.current?.focus();
+  if (erros.categoria) return categoriaRef.current?.focus();
+
+  // Envia os dados para a API e limpa os campos
+  aoSalvar({ 
+    nome, 
+    descricao, 
+    preco: Number(preco), 
+    duracao_minutos: Number(duracaoMinutos), 
+    categoria 
+  });
+  
+  limparCampos();
+};
 
   return (
     <section className="form-section">

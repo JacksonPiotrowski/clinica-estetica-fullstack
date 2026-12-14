@@ -6,15 +6,18 @@ import { ErroDeValidacao, ErroNaoEncontrado } from '../errors/errosDoSistema.js'
 function validarDadosServico({ nome, descricao, preco, duracao_minutos, categoria }) {
   // Regex para garantir a presença de pelo menos uma letra
   const possuiLetras = /[a-zA-ZÀ-ÿ]/;
+  // Regex para detectar a presença de qualquer número (0 a 9)
+  const contemNumero = /\d/;
 
-  // 1. Nome
-  if (!nome || typeof nome !== 'string' || nome.trim().length < 3 || !possuiLetras.test(nome)) {
-    throw new ErroDeValidacao('O campo "nome" é obrigatório, deve ter no mínimo 3 caracteres e conter letras.');
-  }
+  // 1. Nome 
+  if (!nome || typeof nome !== 'string' || nome.trim().length < 3 || !possuiLetras.test(nome) || contemNumero.test(nome)) {
+    throw new ErroDeValidacao('O campo "nome" é obrigatório, deve ter no mínimo 3 letras enão pode ter números.');
+}
+
 
   // 2. Descrição
-  if (!descricao || typeof descricao !== 'string' || descricao.trim().length < 5 || !possuiLetras.test(descricao)) {
-    throw new ErroDeValidacao('O campo "descricao" é obrigatório, deve ter no mínimo 5 caracteres e conter texto válido.');
+  if (!descricao || typeof descricao !== 'string' || descricao.trim().length < 5 || !possuiLetras.test(descricao) || contemNumero.test(descricao)) {
+    throw new ErroDeValidacao('O campo "descricao" é obrigatório, deve ter no mínimo 5 letras e não pode ter números.');
   }
 
   // 3. Preço
@@ -28,8 +31,8 @@ function validarDadosServico({ nome, descricao, preco, duracao_minutos, categori
   }
 
   // 5. Categoria (BARRARÁ O '1' OU TEXTOS COM MENOS DE 3 LETRAS)
-  if (!categoria || typeof categoria !== 'string' || categoria.trim().length < 3 || !possuiLetras.test(categoria)) {
-    throw new ErroDeValidacao('O campo "categoria" é obrigatório e deve ter no mínimo 3 letras (ex: Facial, Corporal).');
+  if (!categoria || typeof categoria !== 'string' || categoria.trim().length < 3 || !possuiLetras.test(categoria) || contemNumero.test(categoria)) {
+    throw new ErroDeValidacao('O campo "categoria" é obrigatório e deve ter no mínimo 3 letras e não pode ter números (ex: Facial, Corporal).');
   }
 }
 

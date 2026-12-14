@@ -1,6 +1,7 @@
+// Camada de repositório - Acesso e consultas ao banco de dados SQLite
 import { db } from '../banco/conexao.js';
 
-// Camada de repositório - Acesso e consultas ao banco de dados SQLite
+
 function paraObjeto(linha) {
   if (!linha) return null;
   return {
