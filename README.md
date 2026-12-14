@@ -1,62 +1,43 @@
-# 💄 Sistema de Gestão de Clínica de Estética — Front-end (React)
+# 💄 Sistema de Gestão de Clínica de Estética — Full-Stack
 
-Interface web desenvolvida em React (com Vite) para gerenciamento de serviços da clínica de estética, consumindo a API REST do Back-end.
+Projeto desenvolvido para cadastrar e listar os procedimentos de uma clínica de estética. O sistema possui um Back-end em Node.js (com Express e banco SQLite) e um Front-end em React (com Vite).
+
+![Demonstração do Sistema](./clinica-estetica-frontend/src/assets/print-sistema.png)
 
 ---
 
-## 🚀 Como Executar o Front-end
+## 🚀 Como Rodar o Projeto
 
-### Pré-requisitos
-* **Node.js** (versão 18 ou superior)
-* **Back-end ativo**: A API REST em Node.js deve estar rodando em `http://localhost:3000`.
-
-### Passo a Passo
-
-1. **Acessar a pasta do projeto**:
-   ```bash
-   cd clinica-estetica-frontend
-
-    Instalar as dependências:
-
+### 1. Rodar o Back-end
+Abra o terminal na pasta do projeto e execute:
+```bash
+cd clinica-estetica-backend
 npm install
-
-    Iniciar o servidor de desenvolvimento:
-
 npm run dev
+```
 
-A aplicação estará acessível no navegador em:
-👉 http://localhost:5173
-🛠️ Tecnologias Utilizadas
+O servidor rodará em http://localhost:3000.
+2. Rodar o Front-end
+Em uma nova janela/aba do terminal, execute:
 
-    React — Biblioteca para construção da interface de usuário
-    Vite — Ferramenta de build rápida para Front-end
-    CSS3 — Estilização da aplicação
-    Fetch API — Comunicação com a API REST
-
-    ## 🚀 Como Executar o Projeto
-
-### Pré-requisitos
-* **Node.js** (versão 18 ou superior)
-* **npm** (gerenciador de pacotes do Node)
-
-### Passo a Passo
-
-1. **Acessar a pasta do projeto**:
-   ```bash
-   cd clinica-estetica-backend
-
-    Instalar as dependências:
-
+```bash
+cd clinica-estetica-frontend
 npm install
-
-    Povoar o banco de dados inicial (opcional):
-
-node src/banco/popular.js
-
-    Iniciar o servidor em modo de desenvolvimento:
-
 npm run dev
+```
 
-O servidor estará rodando na porta 3000: 👉 http://localhost:3000
-📌 Rotas da API (Endpoints REST)
-Método
+O sistema abrirá no navegador em http://localhost:5173.
+📌 Rotas da API (Endpoints)
+
+    GET /servicos — Lista todos os serviços cadastrados
+    GET /servicos/:id — Busca um serviço específico pelo ID
+    POST /servicos — Cadastra um novo serviço
+    PATCH /servicos/:id — Atualiza os dados de um serviço
+    DELETE /servicos/:id — Remove um serviço
+
+🛠️ Decisões Técnicas
+
+    Desacoplamento: O Front-end em React conversa com o Back-end via Fetch API.
+    Organização em Camadas: No back-end, o código foi dividido em routes, controllers, services e repositories para manter o código limpo.
+    Persistência de Dados: Banco de dados SQLite (clinica.db) para manter os registros salvos após fechar o servidor.
+
